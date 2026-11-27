@@ -1,0 +1,47 @@
+// أيقونات SVG مرسومة يدوي (stroke = currentColor)
+const s = (d, extra = '') =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
+
+export const I = {
+  home: s('<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'),
+  search: s('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+  bell: s('<path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>'),
+  bookmark: s('<path d="M6 3h12v18l-6-4-6 4z"/>'),
+  bookmarkFill: s('<path d="M6 3h12v18l-6-4-6 4z" fill="currentColor"/>'),
+  user: s('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>'),
+  settings: s('<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'),
+  reply: s('<path d="M4 5h16v11H9l-5 4z"/>'),
+  repost: s('<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>'),
+  heart: s('<path d="M12 20s-7-4.5-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.5-9 9-9 9z"/>'),
+  heartFill: s('<path d="M12 20s-7-4.5-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.5-9 9-9 9z" fill="currentColor"/>'),
+  quote: s('<path d="M5 8h5v5c0 3-2 5-5 6M14 8h5v5c0 3-2 5-5 6"/>'),
+  share: s('<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>'),
+  more: s('<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>'),
+  image: s('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'),
+  poll: s('<path d="M5 20V10M12 20V4M19 20v-7"/>'),
+  globe: s('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+  lock: s('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  close: s('<path d="M6 6l12 12M18 6 6 18"/>'),
+  back: s('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  pin: s('<path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/>'),
+  plus: s('<path d="M12 5v14M5 12h14"/>'),
+  pen: s('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'),
+  logout: s('<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/>'),
+  sun: s('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  moon: s('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
+  download: s('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>'),
+  trash: s('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+  mute: s('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 4 6M21 9l-4 6"/>'),
+  block: s('<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>'),
+  link: s('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+  calendar: s('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  location: s('<path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
+  userPlus: s('<circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6 1.5 0 3 .4 4 1M18 14v6M15 17h6"/>'),
+  userMinus: s('<circle cx="10" cy="8" r="4"/><path d="M3 21c1-4 3.5-6 7-6 1.5 0 3 .4 4 1M15 17h6"/>'),
+  at: s('<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>'),
+  sparkle: s('<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'),
+  check: s('<path d="m5 12 5 5 9-10"/>'),
+  verified: `<svg viewBox="0 0 24 24" aria-label="موثق" class="verified"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1-3-1-3 2.8-1.6.9-3.1 3.2.3z" fill="var(--grape)" stroke="var(--line)" stroke-width="1.5"/><path d="m8 12 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+
+export const LOGO = `<svg viewBox="0 0 512 512" class="logo-mark" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#7B5CFF"/><rect x="122" y="118" width="300" height="196" rx="98" fill="#1B1530"/><rect x="98" y="96" width="300" height="196" rx="98" fill="#FF5B3A" stroke="#1B1530" stroke-width="18"/><g class="eyes"><circle cx="200" cy="194" r="40" fill="#FFF6E9" stroke="#1B1530" stroke-width="14"/><circle cx="300" cy="194" r="40" fill="#FFF6E9" stroke="#1B1530" stroke-width="14"/><circle class="pupil" cx="184" cy="202" r="17" fill="#1B1530"/><circle class="pupil" cx="284" cy="202" r="17" fill="#1B1530"/></g><circle cx="272" cy="410" r="44" fill="#1B1530"/><circle cx="256" cy="394" r="44" fill="#D4F53C" stroke="#1B1530" stroke-width="18"/></svg>`;
