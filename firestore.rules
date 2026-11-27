@@ -1,0 +1,99 @@
+rules_version = '2';
+
+// Security rules for بقولك ايه
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function optStr(v, max) { return v == null || str(v, max); }
+
+    // Unique usernames: handles/{lowercase handle} -> { uid }
+    match /handles/{h} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == me()
+        && h.matches('^[a-z0-9_]{3,15}$');
+    }
+
+    // Public profiles
+    match /users/{uid} {
+      allow read: if true;
+
+      allow create: if signedIn() && uid == me()
+        && getAfter(/databases/$(database)/documents/handles/$(request.resource.data.handleLower)).data.uid == uid
+        && request.resource.data.handle.lower() == request.resource.data.handleLower
+        && str(request.resource.data.name, 40)
+        && request.resource.data.following.size() == 0
+        && request.resource.data.blocks.size() == 0;
+
+      // Owner edits their own profile (username is permanent)
+      allow update: if signedIn() && uid == me()
+        && !changed().hasAny(['handle', 'handleLower', 'joined'])
+        && str(request.resource.data.name, 40)
+        && str(request.resource.data.bio, 160)
+        && optStr(request.resource.data.avatar, 200000)
+        && request.resource.data.following.size() <= 2000;
+
+      // Anyone may remove THEMSELVES from someone's "following" (remove follower / block)
+      allow update: if signedIn() && uid != me()
+        && changed().hasOnly(['following'])
+        && resource.data.following.toSet().difference(request.resource.data.following.toSet()).hasOnly([me()])
+        && request.resource.data.following.toSet().difference(resource.data.following.toSet()).size() == 0;
+    }
+
+    // Private per-user data (mutes, bookmarks)
+    match /private/{uid} {
+      allow read, write: if signedIn() && uid == me();
+    }
+
+    match /posts/{pid} {
+      allow read: if resource.data.audience == 'public'
+        || (signedIn() && (resource.data.author == me()
+          || resource.data.author in get(/databases/$(database)/documents/users/$(me())).data.following));
+
+      allow create: if signedIn()
+        && request.resource.data.author == me()
+        && exists(/databases/$(database)/documents/users/$(me()))
+        && str(request.resource.data.text, 600)
+        && request.resource.data.audience in ['public', 'followers']
+        && optStr(request.resource.data.image, 900000)
+        && request.resource.data.likes.size() == 0
+        && request.resource.data.reposts.size() == 0;
+
+      allow delete: if signedIn() && resource.data.author == me();
+
+      // Like / unlike: only your own uid may be added or removed
+      allow update: if signedIn() && changed().hasOnly(['likes'])
+        && resource.data.likes.toSet().difference(request.resource.data.likes.toSet())
+             .union(request.resource.data.likes.toSet().difference(resource.data.likes.toSet()))
+             .hasOnly([me()]);
+
+      // Repost / undo repost: only your own key in the reposts map
+      allow update: if signedIn() && changed().hasOnly(['reposts'])
+        && resource.data.audience == 'public'
+        && request.resource.data.reposts.diff(resource.data.reposts).affectedKeys().hasOnly([me()]);
+
+      // Vote once, while the poll is open
+      allow update: if signedIn() && changed().hasOnly(['poll'])
+        && request.resource.data.poll.diff(resource.data.poll).affectedKeys().hasOnly(['votes'])
+        && request.resource.data.poll.votes.diff(resource.data.poll.votes).affectedKeys().hasOnly([me()])
+        && request.resource.data.poll.votes.diff(resource.data.poll.votes).addedKeys().hasOnly([me()])
+        && request.time.toMillis() < resource.data.poll.endsAt;
+    }
+
+    match /notifications/{nid} {
+      allow create: if signedIn()
+        && request.resource.data.from == me()
+        && request.resource.data.to is string
+        && request.resource.data.to != me()
+        && request.resource.data.read == false
+        && request.resource.data.type in ['like', 'repost', 'reply', 'quote', 'follow', 'mention'];
+      allow read, delete: if signedIn() && resource.data.to == me();
+      allow update: if signedIn() && resource.data.to == me() && changed().hasOnly(['read']);
+    }
+  }
+}

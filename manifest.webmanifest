@@ -1,9 +1,9 @@
 {
   "name": "بقولك ايه",
   "short_name": "بقولك ايه",
-  "description": "قول اللي في نفسك في ٢٨٠ حرف — منصة تدوين مصغر بالمصري",
-  "lang": "ar",
-  "dir": "rtl",
+  "description": "Say what’s on your mind in 280 characters.",
+  "lang": "en",
+  "dir": "ltr",
   "id": "./",
   "start_url": "./#/home",
   "scope": "./",
@@ -19,7 +19,7 @@
     { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "قولة جديدة", "short_name": "قول", "url": "./#/home?compose=1", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "الإشعارات", "url": "./#/notifications", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "New post", "short_name": "Post", "url": "./#/home?compose=1", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Notifications", "url": "./#/notifications", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

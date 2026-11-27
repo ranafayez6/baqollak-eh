@@ -2,3 +2,6 @@
 Thumbs.db
 .DS_Store
 *.jpeg
+.firebase/
+firebase-debug.log
+firestore-debug.log

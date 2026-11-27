@@ -1,4 +1,4 @@
-// أيقونات SVG مرسومة يدوي (stroke = currentColor)
+// Hand-drawn SVG icons (stroke = currentColor)
 const s = (d, extra = '') =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
 
@@ -22,7 +22,7 @@ export const I = {
   globe: s('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
   lock: s('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
   close: s('<path d="M6 6l12 12M18 6 6 18"/>'),
-  back: s('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  back: s('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
   pin: s('<path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/>'),
   plus: s('<path d="M12 5v14M5 12h14"/>'),
   pen: s('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'),
@@ -41,7 +41,7 @@ export const I = {
   at: s('<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>'),
   sparkle: s('<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'),
   check: s('<path d="m5 12 5 5 9-10"/>'),
-  verified: `<svg viewBox="0 0 24 24" aria-label="موثق" class="verified"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1-3-1-3 2.8-1.6.9-3.1 3.2.3z" fill="var(--grape)" stroke="var(--line)" stroke-width="1.5"/><path d="m8 12 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  verified: `<svg viewBox="0 0 24 24" aria-label="Verified" class="verified"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1-3-1-3 2.8-1.6.9-3.1 3.2.3z" fill="var(--grape)" stroke="var(--line)" stroke-width="1.5"/><path d="m8 12 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 };
 
 export const LOGO = `<svg viewBox="0 0 512 512" class="logo-mark" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#7B5CFF"/><rect x="122" y="118" width="300" height="196" rx="98" fill="#1B1530"/><rect x="98" y="96" width="300" height="196" rx="98" fill="#FF5B3A" stroke="#1B1530" stroke-width="18"/><g class="eyes"><circle cx="200" cy="194" r="40" fill="#FFF6E9" stroke="#1B1530" stroke-width="14"/><circle cx="300" cy="194" r="40" fill="#FFF6E9" stroke="#1B1530" stroke-width="14"/><circle class="pupil" cx="184" cy="202" r="17" fill="#1B1530"/><circle class="pupil" cx="284" cy="202" r="17" fill="#1B1530"/></g><circle cx="272" cy="410" r="44" fill="#1B1530"/><circle cx="256" cy="394" r="44" fill="#D4F53C" stroke="#1B1530" stroke-width="18"/></svg>`;

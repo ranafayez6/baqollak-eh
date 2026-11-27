@@ -1,8 +1,8 @@
-// Service Worker — بيخلي بقولك ايه يشتغل من غير نت
-const VERSION = 'bk-v1';
+// Service worker — app shell works offline; Firestore caches data itself
+const VERSION = 'bk-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
-  'css/style.css', 'js/app.js', 'js/store.js', 'js/ui.js', 'js/icons.js',
+  'css/style.css', 'js/app.js', 'js/store.js', 'js/ui.js', 'js/icons.js', 'js/firebase-config.js',
   'assets/logo.svg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
 ];
 
@@ -22,8 +22,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // الخطوط من جوجل: cache-first
-  if (url.host === 'fonts.googleapis.com' || url.host === 'fonts.gstatic.com') {
+  if (url.host === 'fonts.googleapis.com' || url.host === 'fonts.gstatic.com' || (url.host === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/'))) {
     e.respondWith(caches.open(VERSION + '-fonts').then(async c => {
       const hit = await c.match(req);
       if (hit) return hit;
@@ -35,7 +34,6 @@ self.addEventListener('fetch', e => {
   }
   if (url.origin !== location.origin) return;
 
-  // الصفحات: network-first وبعدين الكاش
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(res => {
       const copy = res.clone();
@@ -45,7 +43,6 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // باقي الملفات: network-first عشان التحديثات توصل علطول، والكاش لو مفيش نت
   e.respondWith(fetch(req).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
     return res;

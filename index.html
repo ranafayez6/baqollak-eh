@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>بقولك ايه</title>
-  <meta name="description" content="بقولك ايه — منصة تدوين مصغر: قول اللي في نفسك في ٢٨٠ حرف، تابع الناس، ردد واقتبس وتفاعل.">
+  <title>بقولك ايه · Ba’ollak Eh</title>
+  <meta name="description" content="بقولك ايه (Ba’ollak Eh) — a microblogging app: say what’s on your mind in 280 characters, follow people, repost, quote and reply.">
   <meta name="theme-color" content="#7B5CFF">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -14,14 +14,14 @@
   <meta name="apple-mobile-web-app-title" content="بقولك ايه">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:title" content="بقولك ايه">
-  <meta property="og:description" content="قول اللي في نفسك… في ٢٨٠ حرف">
+  <meta property="og:description" content="Say what’s on your mind… in 280 characters">
   <meta property="og:image" content="assets/icons/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lalezar&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>
-    // نحدد الثيم قبل الرسم عشان مفيش وميض
+    // set theme before first paint (no flash)
     (function () {
       try {
         var p = localStorage.getItem('bk_theme') || 'auto';
@@ -32,7 +32,7 @@
   </script>
 </head>
 <body>
-  <div id="app"><noscript>بقولك ايه محتاج JavaScript يشتغل 🙏</noscript></div>
+  <div id="app"><div class="splash"><img class="logo-mark" src="assets/logo.svg" alt="Loading"></div><noscript>This app needs JavaScript.</noscript></div>
   <div id="modal-root"></div>
   <div id="toast-root" aria-live="polite"></div>
   <script type="module" src="js/app.js"></script>
