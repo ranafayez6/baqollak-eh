@@ -1,66 +1,74 @@
-<p align="center"><img src="assets/icons/icon-512.png" width="140" alt="بقولك ايه"></p>
+<p align="center"><img src="assets/icons/icon-512.png" width="140" alt="بقولك ايه logo"></p>
 
-<h1 align="center">بقولك ايه</h1>
-<p align="center">منصة تدوين مصغّر (Microblogging) بالمصري — قول اللي في نفسك في ٢٨٠ حرف.<br>Progressive Web App مستوحى من تويتر.</p>
+<h1 align="center">بقولك ايه · Ba’ollak Eh</h1>
+<p align="center"><i>Egyptian for “hey, listen…”</i><br>A microblogging Progressive Web App inspired by Twitter — say what’s on your mind in 280 characters.</p>
 
-## المميزات
+<p align="center"><b>🔗 Live: <a href="https://baqollak-eh.web.app">baqollak-eh.web.app</a></b></p>
 
-| الميزة | التفاصيل |
+## Features
+
+| Feature | Details |
 |---|---|
-| **القولات** (Posts) | لحد ٢٨٠ حرف، صورة، استطلاع رأي، هاشتاجات `#` ومنشن `@` وروابط |
-| **مين يشوفها** | عامة للكل، أو **للمتابعين بس** 🔒 |
-| **التفاعل** | عجبني ❤️، رددها 🔁 (Retweet)، اقتبس (Quote)، رد 💬، احفظ 📌، شارك |
-| **العدادات** | عدد الإعجابات والترديدات والردود جنب كل زرار، وصفحة القولة فيها عداد منفصل للاقتباسات |
-| **المتابعة** | تابع / الغي المتابعة، قايمة المتابعين واللي بيتابعهم |
-| **الخصوصية** | اكتم (Mute) — اعمل بلوك (Block) — شيل حد من متابعينك |
-| **الزوار** | اللي من غير حساب يقدر يقرا القولات العامة بس |
-| **تانى** | تايم لاين "ليك" و"اللي بتتابعهم"، ترند، بحث، إشعارات، تثبيت قولة في البروفايل، مسح، ثيم فاتح/غامق، سلسلة ردود |
-| **PWA** | تتنزل على الموبايل والكمبيوتر، تشتغل من غير نت (Service Worker)، اختصارات للتطبيق |
+| **Posts** | Up to 280 characters, images, polls, `#hashtags`, `@mentions`, links — in any language (Arabic flows right-to-left automatically) |
+| **Audience** | Public, or **followers only** 🔒 |
+| **Interactions** | Like ❤️, Repost 🔁, Quote, Reply 💬, Bookmark 📌, Share |
+| **Counters** | Likes, reposts and replies next to each button; a post’s page shows separate counts for reposts, quotes, likes and replies |
+| **Following** | Follow / unfollow, followers & following lists |
+| **Privacy** | Mute, block, remove a follower |
+| **Guests** | People without an account can read public posts only |
+| **More** | “For you” & “Following” timelines, trends, search, notifications, pinned posts, delete, reply threads, light/dark theme |
+| **Real-time** | Everything syncs live between users through Cloud Firestore |
+| **PWA** | Installable on phone and desktop, works offline (service worker + Firestore offline cache) |
 
-## الهوية البصرية
+## Visual identity
 
-| | اللون | |
+| Token | Color | Use |
 |---|---|---|
-| حبر | `#1B1530` | النصوص والحواف |
-| ورق | `#FFF6E9` | الخلفية |
-| مرجاني | `#FF5B3A` | الزرار الأساسي |
-| ليموني | `#D4F53C` | التمييز والنشاط |
-| عنبي | `#7B5CFF` | البراند واللينكات |
+| Ink | `#1B1530` | Text, outlines |
+| Paper | `#FFF6E9` | Background |
+| Coral | `#FF5B3A` | Primary actions |
+| Lime | `#D4F53C` | Highlights |
+| Grape | `#7B5CFF` | Brand, links |
 
-ستايل "نيو-بروتاليزم" ناعم: حواف سميكة، ظلال مزاحة، وكل مستخدم ليه "لون فايب" بيظهر في صورته وفي قولاته.
-اللوجو: فقاعة كلام بعينين فضوليين + نقطة تحتها = حرف **ب**.
+Soft neo-brutalism: thick outlines, offset shadows, and every user gets a “vibe color” shown on their avatar and posts.
+The logo is a speech bubble with curious side-eyes plus a dot underneath — together they form the Arabic letter **ب**.
 
-الخطوط: [Lalezar](https://fonts.google.com/specimen/Lalezar) للعناوين و [Readex Pro](https://fonts.google.com/specimen/Readex+Pro) للنصوص.
+Fonts: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) (headings), [Readex Pro](https://fonts.google.com/specimen/Readex+Pro) (body, Latin + Arabic), [Lalezar](https://fonts.google.com/specimen/Lalezar) (Arabic wordmark).
 
-## التشغيل
+## Tech
 
-مفيش build — HTML/CSS/JavaScript (ES Modules) بس.
+- Plain HTML / CSS / JavaScript (ES modules) — no build step
+- **Firebase Authentication** (email + password)
+- **Cloud Firestore** with live listeners and security rules in [`firestore.rules`](firestore.rules)
+- **Firebase Hosting**
+
+## Run locally
 
 ```bash
 python -m http.server 5173
-# افتح http://localhost:5173
+# open http://localhost:5173
 ```
 
-> الـ Service Worker محتاج `localhost` أو `https`.
+## Deploy
 
-**حساب تجريبي:** اضغط "جرّب بحساب تجريبي" أو ادخل بأي يوزر من دول والباسورد `123456`:
-`nour_draws` · `kareem_dev` · `salma_eats` · `hamada_fc` · `mariam_reads` · `baqollak`
-
-## هيكل المشروع
-
-```
-index.html              الصفحة الأساسية
-manifest.webmanifest    إعدادات الـ PWA
-sw.js                   Service Worker (أوفلاين)
-css/style.css           التصميم كله
-js/app.js               الراوتر والصفحات والتفاعل
-js/store.js             البيانات (localStorage) + بيانات تجريبية
-js/ui.js                أدوات (مودال، توست، تنسيق وقت وأرقام…)
-js/icons.js             أيقونات SVG واللوجو
-assets/                 اللوجو والأيقونات
+```bash
+npm i -g firebase-tools
+firebase login
+firebase deploy --only firestore,hosting
 ```
 
-## ملاحظة
+## Project structure
 
-النسخة دي **ديمو من غير سيرفر**: كل البيانات (الحسابات والقولات) متخزنة في `localStorage` على جهازك.
-عشان يبقى فيه مستخدمين حقيقيين بيتكلموا مع بعض، الخطوة الجاية هي ربط `js/store.js` بباك إند (مثلاً Firebase أو Supabase أو API خاص) — الواجهة كلها بتكلم الـ store بس، فالتغيير هيبقى في ملف واحد.
+```
+index.html              App page
+manifest.webmanifest    PWA manifest
+sw.js                   Service worker (offline app shell)
+css/style.css           All styles
+js/app.js               Router, views, interactions
+js/store.js             Data layer (Firebase Auth + Firestore, live cache)
+js/firebase-config.js   Firebase web config (public by design)
+js/ui.js                Helpers (modals, toasts, formatting)
+js/icons.js             SVG icons and logo
+firestore.rules         Database security rules
+firebase.json           Hosting + Firestore config
+```
